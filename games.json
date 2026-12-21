@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Соединяй фрукты",
+    "type": "Мобильная игра · Браузерная игра · Android",
+    "description": "Объединяй фрукты, продумывай ходы и не дай полю переполниться",
+    "icon": "https://static.rustore.ru/imgproxy/og0XAI-HPfIztn1-XToQZ2GjadNHEdn0HiOmAZhzXaY/preset:web_app_icon_160/plain/https://static.rustore.ru/2026/1/31/5d/apk/2063506681/content/ICON/be9697ae-f8e6-4345-bb43-b8a8de0b363c.png@webp",
+    "stores": [
+	  {
+        "name": "Yandex Games",
+        "url": "https://yandex.ru/games/app/254281"
+      },
+      {
+        "name": "RuStore",
+        "url": "https://www.rustore.ru/catalog/app/com.greenlex.fruit_merge"
+      },
+      {
+        "name": "AppGallery",
+        "url": "https://appgallery.huawei.com/#/app/C109432173"
+      }
+    ]
+  },
+  {
+    "name": "Соедини точки не пересекая линии",
+    "type": "Мобильная игра · Android",
+    "description": "Легендарная головоломка, ставшая вирусной в соцсетях",
+    "icon": "https://static.rustore.ru/imgproxy/x6fOA4iKBR-RO5vXCMifzlWLyo2Q68TaXk88ztLPkBI/preset:web_app_icon_160/plain/https://static.rustore.ru/apk/2063606233/content/ICON/bde0f876-cce9-4882-ae4e-cc336bab30ff.png@webp",
+    "stores": [
+      {
+        "name": "RuStore",
+        "url": "https://www.rustore.ru/catalog/app/com.greenlex.dots_connect"
+      },
+      {
+        "name": "AppGallery",
+        "url": "https://appgallery.huawei.com/app/C113602179"
+      }
+    ]
+  },
+  {
+    "name": "Gradi",
+    "type": "Мобильная игра · Android",
+    "description": "Верни цветные плитки на своё место и восстанови исходную палитру",
+    "icon": "https://static.rustore.ru/imgproxy/1lfIoWoGrk5i2TCYQIK_wrKgzGW7aCh4gQYpL16R5DQ/preset:web_app_icon_160/plain/https://static.rustore.ru/apk/2063492633/content/ICON/59ec6bcb-e848-414e-9cb8-8294d5a3d8d3.png@webp",
+    "stores": [
+      {
+        "name": "RuStore",
+        "url": "https://www.rustore.ru/catalog/app/com.gl.Gradi"
+      }
+    ]
+  }
+]

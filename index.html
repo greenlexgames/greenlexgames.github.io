@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Greenlex — студия разработки мобильных и браузерных игр.">
+
+  <title>Greenlex — разработка игр</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">G</span>
+        <span>GREENLEX</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#games">Игры</a>
+        <!--a href="#about">О студии</a-->
+        <a class="contact-link" href="#">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="hero">
+        <!--div class="eyebrow">Game development studio</div-->
+        <h1>
+          Придумываем<br>
+          <span>Создаём</span>
+        </h1>
+
+        <p>
+          Независимая студия разработки игр36564
+        </p>
+
+        <!--div class="hero-actions">
+          <a class="button button-primary" href="#games">Наши игры</a>
+          <a class="button button-secondary contact-link" href="#">Связаться</a>
+        </div-->
+      </section>
+
+      <section id="games">
+        <div class="section-heading">
+          <div>
+            <!--div class="eyebrow">Portfolio</div-->
+            <h2>Наши игры</h2>
+          </div>
+        </div>
+
+        <div class="games-grid" id="games-list">
+          <div class="games-status">Загрузка игр...</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">GREENLEX</span>
+        · Независимая студия разработки игр
+      </div>
+
+      <div>© <span id="year"></span> Greenlex</div>
+    </div>
+  </footer>
+
+  <script>
+    var siteConfig = {
+      email: "greenlexgames@gmail.com"
+    };
+
+    document.querySelectorAll(".contact-link").forEach(function(link) {
+      link.href = "mailto:" + siteConfig.email;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    async function LoadGames() {
+      var container = document.getElementById("games-list");
+
+      try {
+        var response = await fetch("games.json");
+
+        if (!response.ok){
+		  console.error("Не удалось загрузить games.json");
+		  return;
+		}
+
+        var games = await response.json();
+
+        if (!Array.isArray(games)){
+		  console.error("Некорректный формат games.json");
+		  return;
+		}
+		
+        if (games.length === 0) {
+          container.innerHTML = '<div class="games-status"></div>';
+          return;
+        }
+
+        container.replaceChildren();
+
+        games.forEach(function(game) {
+          var card = document.createElement("article");
+          card.className = "game-card";
+
+          var top = document.createElement("div");
+          top.className = "game-top";
+
+          var icon = document.createElement("div");
+          icon.className = "game-icon";
+
+          if (game.icon) {
+            var image = document.createElement("img");
+            image.src = game.icon;
+            image.alt = game.name || "Иконка игры";
+
+            image.onerror = function() {
+              image.remove();
+              icon.textContent = "G";
+            };
+
+            icon.appendChild(image);
+          } else {
+            icon.textContent = "G";
+          }
+
+          var info = document.createElement("div");
+
+          var name = document.createElement("h3");
+          name.className = "game-name";
+          name.textContent = game.name || "Без названия";
+
+          var type = document.createElement("div");
+          type.className = "game-type";
+          type.textContent = game.type || "";
+
+          info.append(name, type);
+          top.append(icon, info);
+
+          var description = document.createElement("p");
+          description.className = "game-description";
+          description.textContent = game.description || "";
+
+          var stores = document.createElement("div");
+          stores.className = "stores";
+
+          (Array.isArray(game.stores) ? game.stores : []).forEach(function(store) {
+            if (!store.name || !store.url)
+              return;
+
+            var link = document.createElement("a");
+            link.className = "store-link";
+            link.textContent = store.name;
+            link.href = store.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            stores.appendChild(link);
+          });
+
+          card.append(top, description, stores);
+          container.appendChild(card);
+        });
+      }
+      catch (error) {
+        console.error(error);
+        container.innerHTML = '<div class="games-status">Не удалось загрузить список игр. Попробуйте обновить страницу.</div>';
+      }
+    }
+
+    LoadGames();
+  </script>
+</body>
+</html>
